@@ -9,14 +9,17 @@
   var handle = slider.querySelector(".ba-handle");
   var dragging = false;
 
+  function syncImageWidth() {
+    if (beforeImg) {
+      beforeImg.style.width = slider.clientWidth + "px";
+    }
+  }
+
   function setPosition(percent) {
     percent = Math.max(0, Math.min(100, percent));
     beforeWrap.style.width = percent + "%";
     handle.style.left = percent + "%";
     slider.setAttribute("aria-valuenow", String(Math.round(percent)));
-    if (beforeImg) {
-      beforeImg.style.width = slider.clientWidth + "px";
-    }
   }
 
   function percentFromClientX(clientX) {
@@ -57,10 +60,8 @@
     if (e.key === "ArrowRight") { setPosition(current + 5); e.preventDefault(); }
   });
 
-  window.addEventListener("resize", function () {
-    var current = parseFloat(slider.getAttribute("aria-valuenow")) || 50;
-    setPosition(current);
-  });
+  window.addEventListener("resize", syncImageWidth);
 
+  syncImageWidth();
   setPosition(50);
 })();
